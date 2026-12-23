@@ -1,16 +1,23 @@
 ---
-import { brand } from '../config/site';
-import '../styles/global.css';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import Services from '../components/Services.astro';
+import Studies from '../components/Studies.astro';
+import Technologies from '../components/Technologies.astro';
+import Layout from '../layouts/Layout.astro';
 ---
 
-<!doctype html>
-<html lang="es-AR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{brand}</title>
-  </head>
-  <body>
-    <h1>{brand}</h1>
-  </body>
-</html>
+<Layout
+  title="Jonathan Aguilar | Desarrollador fullstack .NET y React"
+  description="Desarrollador junior .NET / React de Corrientes, en búsqueda de empleo. También hago páginas web y catálogos con WhatsApp para negocios."
+>
+  <Hero />
+  <About />
+  <Technologies />
+  <Projects />
+  <Studies />
+  <Services />
+  <Contact />
+</Layout>
