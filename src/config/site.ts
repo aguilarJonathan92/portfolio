@@ -22,7 +22,7 @@ export const site: SiteConfig = {
   whatsapp: '5493795003092',
   githubUrl: 'https://github.com/aguilarJonathan92',
   /** Si queda vacío, el enlace no se muestra. */
-  linkedinUrl: '',
+  linkedinUrl: 'https://www.linkedin.com/in/jonathanalbertoaguilar/',
   /** Archivo dentro de public/. El botón aparece solo si el archivo existe. */
   cvFile: 'cv-jonathan-aguilar.pdf',
 };
