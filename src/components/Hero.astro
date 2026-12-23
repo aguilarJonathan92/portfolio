@@ -1,0 +1,214 @@
+---
+import { existsSync } from 'node:fs';
+import { Code } from 'astro:components';
+import type { ComponentProps } from 'astro/types';
+import { site } from '../config/site';
+
+type ShikiTransformer = NonNullable<ComponentProps<typeof Code>['transformers']>[number];
+
+const hasCv = existsSync(`public/${site.cvFile}`);
+
+// El código es decorativo: no debe recibir foco con el teclado.
+const notFocusable: ShikiTransformer = {
+  pre(node) {
+    delete node.properties.tabindex;
+  },
+};
+
+const csharp = `var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<TiendaContext>(options =>
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("Tienda")));
+
+var app = builder.Build();
+
+app.MapGet("/api/productos", async (TiendaContext db) =>
+    await db.Productos
+        .OrderBy(producto => producto.Nombre)
+        .ToListAsync());
+
+app.MapGet("/api/productos/{id:int}",
+    async (int id, TiendaContext db) =>
+        await db.Productos.FindAsync(id) is { } producto
+            ? Results.Ok(producto)
+            : Results.NotFound());
+
+app.Run();`;
+
+const react = `export function Catalogo() {
+  const [productos, setProductos] = useState<Producto[]>([]);
+
+  useEffect(() => {
+    fetch('/api/productos')
+      .then((respuesta) => respuesta.json())
+      .then(setProductos);
+  }, []);
+
+  return (
+    <ul className="grid gap-4 md:grid-cols-3">
+      {productos.map((producto) => (
+        <li key={producto.id}>
+          <h3>{producto.nombre}</h3>
+          <p>{producto.descripcion}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}`;
+---
+
+<section
+  id="inicio"
+  class="relative isolate flex min-h-[min(44rem,calc(100svh-8.5rem))] items-center overflow-hidden bg-hero text-white [&_:focus-visible]:outline-white"
+>
+  <div class="code-background" aria-hidden="true" data-code>
+    <Code code={csharp} lang="csharp" theme="dracula" transformers={[notFocusable]} />
+    <Code code={react} lang="tsx" theme="dracula" transformers={[notFocusable]} />
+  </div>
+  <div class="container-page py-20">
+    <h1 class="text-[clamp(2.4rem,9vw,4rem)] leading-none">
+      Jonathan AGUILAR<span class="sr-only"> - </span>
+      <span class="mt-3 block text-[clamp(1.5rem,5.5vw,2.75rem)] leading-tight font-medium">{site.role}</span>
+    </h1>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a
+        href="#contacto"
+        class="inline-flex min-h-12 items-center rounded-md bg-white px-6 font-semibold text-[#0b5c3d] hover:bg-[#dcefe5]"
+        >Contactame</a
+      >
+      {
+        hasCv && (
+          <a
+            href={`/${site.cvFile}`}
+            download
+            class="inline-flex min-h-12 items-center rounded-md border-2 border-white bg-hero px-6 font-semibold hover:bg-white hover:text-[#0b5c3d]"
+          >
+            Descargar CV
+          </a>
+        )
+      }
+    </div>
+  </div>
+  <button
+    type="button"
+    hidden
+    data-code-toggle
+    class="absolute right-4 bottom-3 min-h-11 rounded-md bg-hero px-3 text-sm underline underline-offset-4"
+    >Pausar código</button
+  >
+</section>
+
+<style>
+  .code-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1.5rem 1.25rem;
+    opacity: 0.22;
+  }
+
+  .code-background :global(pre) {
+    margin: 0;
+    overflow: hidden !important;
+    background: transparent !important;
+    font-size: 0.875rem;
+    line-height: 1.75;
+  }
+
+  .code-background :global(pre + pre) {
+    display: none;
+  }
+
+  .code-background[data-active='1'] :global(pre:first-child) {
+    display: none;
+  }
+
+  .code-background[data-active='1'] :global(pre + pre) {
+    display: block;
+  }
+
+  @media (min-width: 1024px) {
+    .code-background {
+      padding: 3rem 1rem 3rem 57%;
+      opacity: 0.85;
+    }
+
+    .code-background :global(pre) {
+      font-size: 0.9375rem;
+    }
+  }
+</style>
+
+<script>
+  const background = document.querySelector<HTMLElement>('[data-code]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-code-toggle]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (background && toggle && !reducedMotion) {
+    const MS_PER_CHARACTER = 28;
+    const HOLD_MS = 4000;
+
+    const snippets = [...background.querySelectorAll('pre')].map((pre) => {
+      const walker = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT);
+      const parts: { node: Text; text: string }[] = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode as Text;
+        parts.push({ node, text: node.data });
+      }
+      return { parts, length: parts.reduce((total, part) => total + part.text.length, 0) };
+    });
+
+    let current = 0;
+    let elapsed = 0;
+    let previous = 0;
+    let frame = 0;
+    let paused = false;
+    let visible = true;
+
+    const draw = (count: number) => {
+      let remaining = count;
+      for (const { node, text } of snippets[current].parts) {
+        const shown = Math.min(text.length, Math.max(0, remaining));
+        if (node.data.length !== shown) node.data = text.slice(0, shown);
+        remaining -= text.length;
+      }
+    };
+
+    const step = (now: number) => {
+      // El tope evita saltos al volver de otra pestaña.
+      elapsed += Math.min(now - previous, 100);
+      previous = now;
+      const { length } = snippets[current];
+      if (elapsed > length * MS_PER_CHARACTER + HOLD_MS) {
+        current = (current + 1) % snippets.length;
+        elapsed = 0;
+        draw(0);
+        background.dataset.active = String(current);
+      }
+      draw(Math.floor(elapsed / MS_PER_CHARACTER));
+      frame = requestAnimationFrame(step);
+    };
+
+    const update = () => {
+      cancelAnimationFrame(frame);
+      if (!paused && visible) {
+        previous = performance.now();
+        frame = requestAnimationFrame(step);
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      toggle.textContent = paused ? 'Reanudar código' : 'Pausar código';
+      update();
+    });
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(background);
+
+    toggle.hidden = false;
+  }
+</script>

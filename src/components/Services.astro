@@ -1,0 +1,23 @@
+---
+import { whatsappUrl } from '../config/site';
+import { services } from '../data/services';
+---
+
+<section id="servicios" class="section">
+  <div class="container-page">
+    <h2 class="section-title">Servicios para negocios</h2>
+    <ul class="mt-6 divide-y divide-line">
+      {
+        services.map(({ name, description, message }) => (
+          <li class="grid gap-1 py-5 md:grid-cols-[1fr_1.6fr_auto] md:items-baseline md:gap-6">
+            <h3 class="text-xl">{name}</h3>
+            <p class="text-muted">{description}</p>
+            <a href={whatsappUrl(message)} class="text-link justify-self-start">
+              Pedí presupuesto<span class="sr-only"> de {name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

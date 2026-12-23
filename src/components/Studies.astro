@@ -1,0 +1,19 @@
+---
+import { studies } from '../data/studies';
+---
+
+<section id="estudios" class="section bg-alt">
+  <div class="container-page grid gap-6 md:grid-cols-[1fr_2fr] md:gap-12">
+    <h2 class="section-title">Estudios</h2>
+    <ul class="divide-y divide-line">
+      {
+        studies.map(({ title, detail }) => (
+          <li class="py-5 first:pt-0 last:pb-0">
+            <h3 class="text-xl">{title}</h3>
+            <p class="mt-1 text-muted">{detail}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

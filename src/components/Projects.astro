@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { projects } from '../data/projects';
+---
+
+<section id="proyectos" class="section">
+  <div class="container-page">
+    <h2 class="section-title">Proyectos</h2>
+    <div class="mt-8 space-y-14">
+      {
+        projects.map((project) => (
+          <article class="grid items-center gap-6 md:grid-cols-[1.4fr_1fr] md:gap-12">
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              widths={[400, 640, 960, 1280]}
+              sizes="(min-width: 1088px) 584px, (min-width: 768px) 55vw, calc(100vw - 2.5rem)"
+              class="h-auto w-full rounded-md border border-line"
+            />
+            <div>
+              {project.badge && (
+                <p class="mb-3 inline-block rounded-md bg-tag px-3 py-1 font-semibold text-on-tag">{project.badge}</p>
+              )}
+              <h3 class="text-2xl">{project.name}</h3>
+              <p class="mt-3 text-muted">{project.description}</p>
+              <a href={project.url} class="button mt-6">
+                Ver proyecto<span class="sr-only"> {project.name}</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

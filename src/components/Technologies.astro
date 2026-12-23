@@ -1,0 +1,88 @@
+---
+import { technologies } from '../data/technologies';
+---
+
+<section id="tecnologias" class="section overflow-hidden bg-alt">
+  <div class="container-page flex flex-wrap items-center justify-between gap-3">
+    <h2 class="section-title">Tecnologías</h2>
+    <button type="button" hidden data-carousel-toggle class="text-link min-h-11">Pausar carrusel</button>
+  </div>
+  <div class="carousel mt-8" data-carousel>
+    {
+      [false, true].map((isCopy) => (
+        <ul class:list={['carousel-list', { 'carousel-copy': isCopy }]} aria-hidden={isCopy ? 'true' : undefined}>
+          {technologies.map(({ name, logo, monochrome }) => (
+            <li class="flex w-36 shrink-0 flex-col items-center gap-3 text-center font-semibold">
+              <img
+                src={logo.src}
+                alt=""
+                width="64"
+                height="64"
+                class:list={['size-16 object-contain', monochrome && 'dark:invert']}
+              />
+              {name}
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .carousel {
+    display: flex;
+    width: max-content;
+    animation: slide 45s linear infinite;
+  }
+
+  .carousel-list {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .carousel:hover,
+  .carousel[data-paused] {
+    animation-play-state: paused;
+  }
+
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Sin movimiento: una grilla con todas las tecnologías a la vista. */
+  @media (prefers-reduced-motion: reduce) {
+    .carousel {
+      width: auto;
+      animation: none;
+    }
+
+    .carousel-list {
+      flex-wrap: wrap;
+      flex-shrink: 1;
+      justify-content: center;
+      row-gap: 2rem;
+      margin-inline: auto;
+      max-width: 68rem;
+    }
+
+    .carousel-copy {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('[data-carousel]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-carousel-toggle]');
+
+  if (carousel && toggle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    toggle.addEventListener('click', () => {
+      const paused = carousel.toggleAttribute('data-paused');
+      toggle.textContent = paused ? 'Reanudar carrusel' : 'Pausar carrusel';
+    });
+    toggle.hidden = false;
+  }
+</script>
