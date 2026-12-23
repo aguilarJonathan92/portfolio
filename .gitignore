@@ -1,0 +1,21 @@
+# Dependencias y archivos generados
+node_modules/
+dist/
+.astro/
+.netlify/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Registros
+*.log
+
+# Sistema, editores y configuración local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json
