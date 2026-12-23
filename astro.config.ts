@@ -5,6 +5,6 @@ import { site } from './src/config/site';
 
 export default defineConfig({
   site: site.url,
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/gracias/') })],
   vite: { plugins: [tailwindcss()] },
 });

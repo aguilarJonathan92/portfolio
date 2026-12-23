@@ -1,0 +1,12 @@
+---
+import { brand } from '../config/site';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title={`Página no encontrada | ${brand}`} description="Esta página no existe." noindex>
+  <section class="section container-page min-h-[60svh]">
+    <h1 class="text-4xl">Esta página no existe</h1>
+    <p class="mt-4 text-muted">Puede que el enlace esté mal escrito o que la página haya cambiado de lugar.</p>
+    <a href="/" class="button mt-8">Volver al inicio</a>
+  </section>
+</Layout>
