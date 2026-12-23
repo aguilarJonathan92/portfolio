@@ -1,1 +1,122 @@
 @import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Paleta: cada color cambia de valor según el modo. */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --alt: #f3f6f4;
+  --ink: #14261f;
+  --muted: #4a5f56;
+  --line: #d3ddd7;
+  --accent: #0b6b46;
+  --on-accent: #ffffff;
+  --hero: #0b5c3d;
+  --tag: #dcefe5;
+  --on-tag: #0b4a32;
+  --field: #ffffff;
+  --field-line: #6f857b;
+  --foot: #14261f;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0c2a26;
+  --alt: #113530;
+  --ink: #eef7f3;
+  --muted: #b3cdc4;
+  --line: #2b524a;
+  --accent: #7fd6ae;
+  --on-accent: #08231f;
+  --hero: #081f1c;
+  --tag: #1f564b;
+  --on-tag: #d5f5e6;
+  --field: #0c2a26;
+  --field-line: #7fa297;
+  --foot: #081f1c;
+}
+
+@theme inline {
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-alt: var(--alt);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-hero: var(--hero);
+  --color-tag: var(--tag);
+  --color-on-tag: var(--on-tag);
+  --color-field: var(--field);
+  --color-field-line: var(--field-line);
+  --color-foot: var(--foot);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-page font-sans text-[1.0625rem] leading-relaxed text-ink;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-bold leading-tight tracking-tight text-balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[68rem] px-5;
+  }
+
+  .section {
+    @apply py-14 md:py-20;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl;
+  }
+
+  .button {
+    @apply inline-flex min-h-12 items-center justify-center rounded-md bg-accent px-6 font-semibold text-on-accent hover:brightness-110;
+  }
+
+  .text-link {
+    @apply inline-block py-2 font-semibold text-accent underline underline-offset-4 hover:decoration-2;
+  }
+
+  .field {
+    @apply mt-1.5 block min-h-12 w-full rounded-md border-[1.5px] border-field-line bg-field px-3 py-2.5 font-normal text-ink;
+  }
+}
+
+/* En pantallas sin margen lateral, el botón de WhatsApp va sobre una franja propia. */
+@media (max-width: 1231px) {
+  body {
+    padding-bottom: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
