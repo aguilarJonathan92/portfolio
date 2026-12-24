@@ -1,0 +1,29 @@
+---
+import GitHubIcon from '../assets/icons/github.svg';
+import LinkedInIcon from '../assets/icons/linkedin.svg';
+import WhatsAppIcon from '../assets/icons/whatsapp.svg';
+import { site, whatsappUrl } from '../config/site';
+
+const links = [
+  { label: 'GitHub', url: site.githubUrl, Icon: GitHubIcon },
+  { label: 'LinkedIn', url: site.linkedinUrl, Icon: LinkedInIcon },
+  { label: 'WhatsApp', url: whatsappUrl(), Icon: WhatsAppIcon },
+].filter(({ url }) => url !== '');
+---
+
+<ul class="flex gap-3">
+  {
+    links.map(({ label, url, Icon }) => (
+      <li>
+        <a
+          href={url}
+          aria-label={label}
+          title={label}
+          class="grid size-12 place-items-center rounded-md border-[1.5px] border-current hover:bg-accent hover:text-on-accent"
+        >
+          <Icon aria-hidden="true" class="size-6 fill-current" />
+        </a>
+      </li>
+    ))
+  }
+</ul>

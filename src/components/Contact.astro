@@ -1,5 +1,5 @@
 ---
-import { socialLinks } from '../config/site';
+import SocialLinks from './SocialLinks.astro';
 ---
 
 <section id="contacto" class="section bg-alt">
@@ -7,17 +7,7 @@ import { socialLinks } from '../config/site';
     <div>
       <h2 class="section-title">Contacto</h2>
       <p class="mt-4 text-muted">Escribime por una propuesta laboral o por un proyecto para tu negocio.</p>
-      <ul class="mt-3 flex flex-wrap gap-x-6">
-        {
-          socialLinks.map(({ label, url }) => (
-            <li>
-              <a href={url} class="text-link">
-                {label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="mt-5 text-accent"><SocialLinks /></div>
     </div>
     <!-- Netlify detecta el formulario al publicar y recibe los envíos. -->
     <form

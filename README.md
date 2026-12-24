@@ -30,5 +30,5 @@ npm run preview  # muestra lo generado
 
 ## Créditos
 
-Logos de tecnologías: [Devicon](https://devicon.dev), licencia MIT (`src/assets/tech/LICENSE`).
+Logos de tecnologías, GitHub y LinkedIn: [Devicon](https://devicon.dev), licencia MIT (`LICENSE` en `src/assets/tech/` y `src/assets/icons/`).
 Las marcas pertenecen a sus dueños.

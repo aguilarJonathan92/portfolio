@@ -1,5 +1,6 @@
 ---
-import { site, socialLinks } from '../config/site';
+import { site } from '../config/site';
+import SocialLinks from './SocialLinks.astro';
 ---
 
 <footer class="bg-foot py-10 text-[#eef7f3] [&_:focus-visible]:outline-white">
@@ -8,17 +9,7 @@ import { site, socialLinks } from '../config/site';
       <strong>{site.name}</strong><br />
       {site.tagline}, {site.location}
     </p>
-    <ul class="flex flex-wrap gap-x-6">
-      {
-        socialLinks.map(({ label, url }) => (
-          <li>
-            <a href={url} class="inline-block py-2 underline underline-offset-4 hover:decoration-2">
-              {label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <SocialLinks />
     <p>© {new Date().getFullYear()} {site.name}</p>
   </div>
 </footer>

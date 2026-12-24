@@ -33,9 +33,3 @@ export const brand = `${site.name} | ${site.tagline}`;
 export function whatsappUrl(message = 'Hola, Jonathan. Vi tu sitio y quiero hacerte una consulta.'): string {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
-
-export const socialLinks = [
-  { label: 'GitHub', url: site.githubUrl },
-  { label: 'LinkedIn', url: site.linkedinUrl },
-  { label: 'WhatsApp', url: whatsappUrl() },
-].filter((link) => link.url !== '');
