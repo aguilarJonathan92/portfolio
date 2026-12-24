@@ -15,7 +15,11 @@ import ThemeToggle from './ThemeToggle.astro';
         {
           navigation.map(({ label, href }) => (
             <li>
-              <a href={href} class="block py-3 underline-offset-8 hover:text-accent hover:underline">
+              <a
+                href={href}
+                data-section-link
+                class="block border-b-2 border-transparent pt-3 pb-2 hover:text-accent aria-[current]:border-accent aria-[current]:text-accent"
+              >
                 {label}
               </a>
             </li>
@@ -34,7 +38,11 @@ import ThemeToggle from './ThemeToggle.astro';
           {
             navigation.map(({ label, href }) => (
               <li>
-                <a href={href} class="block py-2.5 hover:text-accent">
+                <a
+                  href={href}
+                  data-section-link
+                  class="block border-l-4 border-transparent py-2.5 pl-3 hover:text-accent aria-[current]:border-accent aria-[current]:font-semibold aria-[current]:text-accent"
+                >
                   {label}
                 </a>
               </li>
@@ -61,5 +69,40 @@ import ThemeToggle from './ThemeToggle.astro';
         menu.querySelector('summary')?.focus();
       }
     });
+  }
+
+  // Marca en el menú la sección que se está viendo.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];
+  const sections = [...new Set(links.map((link) => link.hash.slice(1)))]
+    .map((id) => document.getElementById(id))
+    .filter((section) => section !== null);
+
+  if (sections.length > 0) {
+    // Línea de lectura, un poco debajo de la barra superior.
+    const READING_LINE = 160;
+    let pending = false;
+
+    const markCurrent = () => {
+      pending = false;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atEnd
+        ? sections[sections.length - 1]
+        : (sections.findLast((section) => section.getBoundingClientRect().top <= READING_LINE) ?? sections[0]);
+
+      for (const link of links) {
+        if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    };
+
+    const schedule = () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(markCurrent);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    markCurrent();
   }
 </script>
