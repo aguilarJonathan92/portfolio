@@ -1,5 +1,8 @@
 ---
-import { site } from '../config/site';
+import { Image } from 'astro:assets';
+// Para usar una foto: guardarla en src/assets/, cambiar este archivo y completar el alt de abajo.
+import avatar from '../assets/avatar.svg';
+import Technologies from './Technologies.astro';
 ---
 
 <div class="border-b border-line bg-alt">
@@ -9,19 +12,30 @@ import { site } from '../config/site';
   </p>
 </div>
 <section id="sobre-mi" class="section">
-  <div class="container-page grid gap-6 md:grid-cols-[1fr_2fr] md:gap-12">
-    <h2 class="section-title">Sobre mí</h2>
+  <div class="container-page grid gap-8 md:grid-cols-[1fr_2fr] md:gap-12">
+    <Image src={avatar} alt="" width={320} height={320} class="size-40 rounded-md md:size-auto md:w-full" />
     <div class="max-w-2xl space-y-4">
-      <p class="text-2xl leading-snug font-bold text-balance text-accent md:text-3xl">
-        Busco empleo como desarrollador junior .NET&nbsp;/&nbsp;React
+      <h2 class="section-title">Hola, soy Jonathan</h2>
+      <p class="text-xl font-semibold text-accent">Desarrollador de software · .NET y React</p>
+      <p>
+        Creo sitios y sistemas para resolver problemas concretos: que un negocio muestre sus productos, reciba pedidos
+        por WhatsApp u ordene su gestión diaria.
       </p>
       <p>
-        Soy estudiante de la Licenciatura en Sistemas de Información en la UNNE y vivo en {site.location}. Terminé el
-        bootcamp de .NET y React de Devlights y quiero sumarme a un equipo de desarrollo.
+        Soy de Corrientes Capital y estudio la Licenciatura en Sistemas de Información en la UNNE. Completé el bootcamp
+        de .NET y React de Devlights, y hoy desarrollo un sistema de gestión para una librería con C# y Entity Framework
+        Core.
       </p>
-      <p class="text-muted">
-        También ofrezco servicios digitales para negocios, en Corrientes o de forma virtual.
+      <p>
+        Me gusta explicar lo técnico en palabras simples y entender bien el problema antes de escribir código.
+      </p>
+      <p>
+        <strong>Tecnologías:</strong> C# · .NET · Entity Framework Core · React · TypeScript · Astro · Git
+      </p>
+      <p class="text-lg font-bold text-accent">
+        Abierto a propuestas como desarrollador junior, en Corrientes o de forma remota.
       </p>
     </div>
   </div>
+  <Technologies />
 </section>

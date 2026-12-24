@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import aspnetcore from '../assets/tech/aspnetcore.svg';
+import astro from '../assets/tech/astro.svg';
 import csharp from '../assets/tech/csharp.svg';
 import css from '../assets/tech/css.svg';
 import dotnet from '../assets/tech/dotnet.svg';
@@ -24,7 +25,7 @@ export const technologies: Technology[] = [
   { name: 'C#', logo: csharp },
   { name: '.NET', logo: dotnet },
   { name: 'ASP.NET Core', logo: aspnetcore },
-  { name: 'Entity Framework', logo: entityframework },
+  { name: 'Entity Framework Core', logo: entityframework },
   { name: 'PostgreSQL', logo: postgresql },
   { name: 'React', logo: react },
   { name: 'TypeScript', logo: typescript },
@@ -32,6 +33,7 @@ export const technologies: Technology[] = [
   { name: 'HTML', logo: html },
   { name: 'CSS', logo: css },
   { name: 'Tailwind CSS', logo: tailwind },
+  { name: 'Astro', logo: astro, monochrome: true },
   { name: 'Git', logo: git },
   { name: 'GitHub', logo: github, monochrome: true },
 ];

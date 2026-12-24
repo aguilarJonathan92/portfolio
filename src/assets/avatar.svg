@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <rect width="320" height="320" fill="#0b5c3d"/>
+  <circle cx="160" cy="150" r="112" fill="#177a53"/>
+  <path d="M48 320c4-62 46-92 112-92s108 30 112 92z" fill="#7fd6ae"/>
+  <path d="M134 196h52v36c0 15-11 26-26 26s-26-11-26-26z" fill="#c98f6b"/>
+  <path d="M134 208c14 13 38 13 52 0v12c-14 12-38 12-52 0z" fill="#b57c5a"/>
+  <circle cx="104" cy="146" r="12" fill="#c98f6b"/>
+  <circle cx="216" cy="146" r="12" fill="#c98f6b"/>
+  <path d="M106 118c0-36 22-56 54-56s54 20 54 56v34c0 34-24 60-54 60s-54-26-54-60z" fill="#dda27c"/>
+  <path d="M100 134c-6-52 20-84 62-84 40 0 64 30 58 84-8-6-12-18-14-32-28 6-66 4-88-8-4 16-8 32-18 40z" fill="#22312b"/>
+  <circle cx="138" cy="146" r="5.5" fill="#22312b"/>
+  <circle cx="182" cy="146" r="5.5" fill="#22312b"/>
+  <path d="M140 176c10 11 30 11 40 0" fill="none" stroke="#22312b" stroke-width="5" stroke-linecap="round"/>
+  <path d="m144 282-14 13 14 13M176 282l14 13-14 13M165 278l-10 34" fill="none" stroke="#0b5c3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

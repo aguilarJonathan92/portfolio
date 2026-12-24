@@ -2,12 +2,9 @@
 import { technologies } from '../data/technologies';
 ---
 
-<section id="tecnologias" class="section overflow-hidden bg-alt">
-  <div class="container-page flex flex-wrap items-center justify-between gap-3">
-    <h2 class="section-title">Tecnologías</h2>
-    <button type="button" hidden data-carousel-toggle class="text-link min-h-11">Pausar carrusel</button>
-  </div>
-  <div class="carousel mt-8" data-carousel>
+<div class="mt-12 overflow-hidden">
+  <h3 class="sr-only">Tecnologías que uso</h3>
+  <div class="carousel" data-carousel>
     {
       [false, true].map((isCopy) => (
         <ul class:list={['carousel-list', { 'carousel-copy': isCopy }]} aria-hidden={isCopy ? 'true' : undefined}>
@@ -18,7 +15,7 @@ import { technologies } from '../data/technologies';
                 alt=""
                 width="64"
                 height="64"
-                class:list={['size-16 object-contain', monochrome && 'dark:invert']}
+                class:list={['size-16 object-contain', monochrome && 'dark:hue-rotate-180 dark:invert']}
               />
               {name}
             </li>
@@ -27,7 +24,10 @@ import { technologies } from '../data/technologies';
       ))
     }
   </div>
-</section>
+  <div class="container-page mt-4 text-right">
+    <button type="button" hidden data-carousel-toggle class="text-link min-h-11 [&[hidden]]:hidden">Pausar carrusel</button>
+  </div>
+</div>
 
 <style>
   .carousel {
