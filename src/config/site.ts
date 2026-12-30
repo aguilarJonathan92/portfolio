@@ -16,7 +16,7 @@ export const site: SiteConfig = {
   url: 'https://jonathanaguilardev.netlify.app',
   name: 'Jonathan Aguilar',
   tagline: 'Soluciones Digitales',
-  role: 'Desarrollador fullstack',
+  role: 'Desarrollador de software',
   location: 'Corrientes Capital',
   /** Formato internacional, sin "+", espacios ni guiones. */
   whatsapp: '5493795003092',
