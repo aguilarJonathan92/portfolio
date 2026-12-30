@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 // Para usar una foto: guardarla en src/assets/, cambiar este archivo y completar el alt de abajo.
 import avatar from '../assets/avatar.svg';
+import { cvUrl } from '../config/cv';
 import Technologies from './Technologies.astro';
 ---
 
@@ -35,6 +36,13 @@ import Technologies from './Technologies.astro';
       <p class="text-lg font-bold text-accent">
         Abierto a propuestas como desarrollador junior, en Corrientes o de forma remota.
       </p>
+      {
+        cvUrl && (
+          <a href={cvUrl} download class="button mt-2">
+            Descargar CV (PDF)
+          </a>
+        )
+      }
     </div>
   </div>
   <Technologies />

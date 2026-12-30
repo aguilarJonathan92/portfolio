@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import panol from '../assets/panol.png';
 import tramaSur from '../assets/trama-sur.jpg';
 
 export interface Project {
@@ -15,6 +16,17 @@ export interface Project {
 
 /** Para sumar un proyecto, agregar un objeto a esta lista. */
 export const projects: Project[] = [
+  {
+    name: 'Pañol, inventario para taller de transporte',
+    description:
+      'Proyecto en equipo del bootcamp de Devlights. Desarrollé el frontend en React, con backend en .NET.',
+    url: 'https://inventory-zeta-teal.vercel.app',
+    linkLabel: 'Ver proyecto',
+    image: {
+      src: panol,
+      alt: 'Portada de Pañol, con el título "Cada repuesto en su estante, cada salida con su orden"',
+    },
+  },
   {
     name: 'Trama Sur',
     description:

@@ -1,12 +1,10 @@
 ---
-import { existsSync } from 'node:fs';
 import { Code } from 'astro:components';
 import type { ComponentProps } from 'astro/types';
+import { cvUrl } from '../config/cv';
 import { site } from '../config/site';
 
 type ShikiTransformer = NonNullable<ComponentProps<typeof Code>['transformers']>[number];
-
-const hasCv = existsSync(`public/${site.cvFile}`);
 
 // El código es decorativo: no debe recibir foco con el teclado.
 const notFocusable: ShikiTransformer = {
@@ -79,9 +77,9 @@ const react = `export function Catalogo() {
         >Contactame</a
       >
       {
-        hasCv && (
+        cvUrl && (
           <a
-            href={`/${site.cvFile}`}
+            href={cvUrl}
             download
             class="inline-flex min-h-12 items-center rounded-md border-2 border-white bg-hero px-6 font-semibold hover:bg-white hover:text-[#0b5c3d]"
           >
