@@ -19,7 +19,7 @@ export const projects: Project[] = [
   {
     name: 'Pañol, inventario para taller de transporte',
     description:
-      'Proyecto en equipo del bootcamp de Devlights. Desarrollé el frontend en React, con backend en .NET.',
+      'Proyecto en equipo del bootcamp de Devlights. Desarrollé el frontend en React y TypeScript, con backend en .NET.',
     url: 'https://inventory-zeta-teal.vercel.app',
     linkLabel: 'Ver proyecto',
     image: {
